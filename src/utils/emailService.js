@@ -1,0 +1,23 @@
+// backend/src/utils/emailService.js
+import nodemailer from 'nodemailer';
+import dotenv from 'dotenv';
+dotenv.config();
+
+const transporter = nodemailer.createTransport({
+    host: process.env.EMAIL_HOST,
+    port: parseInt(process.env.EMAIL_PORT),
+    secure: false,
+    auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS,
+    },
+});
+
+export const sendEmail = async ({ to, subject, text }) => {
+    await transporter.sendMail({
+        from: `"Drive Clone" <${process.env.EMAIL_USER}>`,
+        to,
+        subject,
+        text,
+    });
+};
